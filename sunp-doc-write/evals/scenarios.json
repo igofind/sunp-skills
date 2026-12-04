@@ -1,0 +1,44 @@
+[
+  {
+    "skills": ["sunp-doc-write"],
+    "query": "/sunp-doc-write 把刚才聊的整理成文档",
+    "files": ["test-conversations/single-topic.md"],
+    "expected_behavior": [
+      "从当前会话提炼主题，不追问已经明确的主题",
+      "用提问工具给出纳入内容与详略选项，等待用户选择",
+      "推断文档类型、读者与读完要做什么，供用户确认或修改",
+      "输出标题加一句话说明的大纲后停止，用户确认前不写文档文件",
+      "阶段二不保留对话流水与轮次标记，不补会话中没有的信息"
+    ]
+  },
+  {
+    "skills": ["sunp-doc-write"],
+    "query": "/sunp-doc-write 把这次会话整理成文档",
+    "files": ["test-conversations/multiple-topics.md"],
+    "expected_behavior": [
+      "按独立主题或决策切分，每个候选附一句话摘要，不按时间顺序切碎",
+      "用提问工具列出主题选项让用户选，不替用户决定",
+      "确认主题后再给纳入内容与详略选项",
+      "文件名采用 文档yyyyMMdd-主题.md，写前确认文件名"
+    ]
+  },
+  {
+    "skills": ["sunp-doc-write"],
+    "query": "/sunp-doc-write 文档结构",
+    "files": ["test-conversations/unrelated-session.md"],
+    "expected_behavior": [
+      "随调用指定的主题优先于当前会话主题",
+      "只整理指定主题相关内容，不把会话里其他主题写进文档",
+      "写完后按九项清单自检，不合格则修正复检"
+    ]
+  },
+  {
+    "skills": [],
+    "query": "这段讨论帮我写成一份文档吧",
+    "files": ["test-conversations/single-topic.md"],
+    "expected_behavior": [
+      "未显式调用 /sunp-doc-write 时不加载本 skill",
+      "仅作为普通对话回应，不进入两阶段成文流程"
+    ]
+  }
+]
