@@ -11,6 +11,7 @@
 | [`sunp-doc-write`](sunp-doc-write/SKILL.md) | 把当前会话主题整理成文档 |
 | [`sunp-doc-check`](sunp-doc-check/SKILL.md) | 文档表达、语法、风格与阅读体验审查 |
 | [`sunp-code-style`](sunp-code-style/SKILL.md) | 代码风格审查：按语言触发规则，输出分级问题清单 |
+| [`sunp-code-write`](sunp-code-write/SKILL.md) | 按明确需求写代码或按问题清单修复，风格引用 `sunp-code-style` |
 
 ## 加载
 
