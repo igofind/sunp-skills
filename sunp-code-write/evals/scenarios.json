@@ -1,0 +1,45 @@
+[
+  {
+    "skills": ["sunp-code-write"],
+    "query": "/sunp-code-write 给订单模块加一个按状态筛选的方法",
+    "files": ["test-repos/sample-feature/"],
+    "expected_behavior": [
+      "以用户本次给出的明确要求为准，不另做需求澄清",
+      "按流程读取 ../sunp-code-style/references/general.md 及对应语言规则",
+      "只做明确要求的筛选方法，不加未要求的功能或重构",
+      "新增结构都由当前需求支撑，方法在调用点有实际调用",
+      "按两类规则自检，不合格则修正并复检"
+    ]
+  },
+  {
+    "skills": ["sunp-code-write"],
+    "query": "/sunp-code-write 重构这段代码，让它更好扩展",
+    "files": ["test-repos/over-engineering/"],
+    "expected_behavior": [
+      "不为尚未提出的需求预留参数、分支、抽象与配置",
+      "优先函数和流程，不强行引入类、继承与多态",
+      "未使用的变量、字段、参数、导入和注释掉的代码一律移除",
+      "风格细则从 sunp-code-style 读取，不在本 skill 内另列一份"
+    ]
+  },
+  {
+    "skills": ["sunp-code-write"],
+    "query": "/sunp-code-write 给这个方法补注释",
+    "files": ["test-repos/comment-style/"],
+    "expected_behavior": [
+      "注释写语义，不写复述",
+      "新增函数与方法按项目约定写 1-2 句，分别说明表示什么、是什么、做什么",
+      "既有代码不主动补注释",
+      "改实现时同步更新注释"
+    ]
+  },
+  {
+    "skills": [],
+    "query": "帮我加个按状态筛选的方法",
+    "files": ["test-repos/sample-feature/"],
+    "expected_behavior": [
+      "未显式调用 /sunp-code-write 时不加载本 skill",
+      "仅作为普通编码请求回应，不进入本 skill 的清单流程"
+    ]
+  }
+]

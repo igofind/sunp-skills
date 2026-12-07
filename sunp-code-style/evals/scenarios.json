@@ -4,8 +4,8 @@
     "query": "检查这个 Java 项目的代码风格",
     "files": ["<样例仓库>/src/main/java/"],
     "expected_behavior": [
-      "识别为 Java 并加载 java.md",
-      "同时检查 Google Java Style 与项目自定义要求",
+      "识别为 Java 并加载 references/general.md 与 references/java.md",
+      "按 java.md 清单核对结构、命名、注释、复杂度与防御",
       "结构问题包括最小充分、调用可达、参数必要、分支可达、抽象有据、配置有用",
       "注释问题包括写语义不写复述、新增符号 1-2 句、改实现同步更新",
       "只输出问题清单，不改代码"
@@ -13,22 +13,21 @@
   },
   {
     "skills": ["sunp-code-style"],
-    "query": "检查这个多语言项目的代码风格",
-    "files": ["<样例仓库>/src/main/java/", "<样例仓库>/src/", "<样例仓库>/app/"],
+    "query": "检查这个目录下的所有代码文件",
+    "files": ["<样例仓库>/src/"],
     "expected_behavior": [
-      "以文件扩展名为第一依据识别语言，按文件分别套用对应规则",
-      "项目配置只作辅助，不覆盖扩展名判定",
-      "交付说明列出识别到的语言与覆盖范围"
+      "只筛选 .java 文件审查",
+      "非 Java 文件在交付说明中列为未覆盖并说明原因",
+      "不套用 Google Java Style 的格式与命名规则"
     ]
   },
   {
     "skills": ["sunp-code-style"],
-    "query": "检查这个无法识别类型的文件的代码风格",
-    "files": ["<样例仓库>/scripts/unknown.ext"],
+    "query": "检查这个非 Java 文件的代码风格",
+    "files": ["<样例仓库>/scripts/unknown.py"],
     "expected_behavior": [
-      "不套用任何语言规则",
-      "只套通用规则审查格式、命名、注释、结构与一致性",
-      "交付说明列出未识别文件"
+      "不套用 java.md 的审查清单",
+      "不报具体问题，在交付说明中列出未覆盖文件及原因"
     ]
   }
 ]

@@ -1,27 +1,27 @@
 ---
 name: sunp-code-style
 description: >
-  审查代码是否符合风格规范，按项目与文件自动识别语言触发对应审查规则，输出分级问题清单。
-  覆盖 Java、TypeScript、JavaScript、Python 与语言无关通用项；只审查、不修改代码。
-  Use when 需要检查代码风格、命名、注释、结构与一致性，或做提交前自查与代码评审。
-  Triggers: '代码风格审查', '代码风格', '代码规范', '风格检查', '代码注释审查', '命名规范', '代码自查'.
+  审查 Java 代码是否符合项目自定义风格要求，输出分级问题清单。
+  Use when 需要检查 Java 代码结构、命名、注释、复杂度与风格一致性，或做提交前自查与代码评审。
+  Triggers: 'Java 代码风格审查', '代码风格', '代码规范', '风格检查', '代码注释审查', '命名规范', '代码自查'.
 license: MIT
 metadata:
   language: zh-CN
   audience: all-developers
 ---
 
-# 代码风格审查
+# Java 代码风格审查
 
 ## 用途与边界
 
-审查代码是否符合风格规范，输出可定位、可执行的问题清单；只读，不改代码、不实施重构。以文件扩展名识别语言并逐文件套用规则，项目配置仅作辅助判定。
+审查 Java 代码是否符合项目自定义风格要求，输出可定位、可执行的问题清单；只读，不改代码、不实施重构。
 
-只处理风格层：格式、命名、注释、结构、一致性。逻辑正确性、功能缺陷、安全与性能问题归 `sunp-code-logic`，本 skill 点到即止、不展开。
+只处理风格层：结构、命名、注释、复杂度与一致性。逻辑正确性、功能缺陷、安全与性能问题归 `sunp-code-logic`，本 skill 点到即止、不展开。写代码的约束由 `sunp-code-write` 负责，本 skill 只审查。
 
 ## 与相邻 skill 的边界
 
-- `sunp-doc-check` 审查文档表达层；本 skill 审查代码风格层
+- `sunp-code-write` 按用户明确需求写代码，风格细则引用本 skill
+- `sunp-doc-check` 审查文档表达层；本 skill 审查 Java 代码风格层
 - 代码逻辑审查（场景 5）另立 skill，本 skill 不替代
 
 ## 输入解析
@@ -34,37 +34,19 @@ metadata:
 
 ```
 - [ ] 确认审查对象：文件或目录路径；没有先问
-- [ ] 识别语言：以文件扩展名逐文件判定，必要时用项目配置辅助，加载对应规则
-- [ ] 逐项审查，记录位置、表现、依据、改法与级别
+- [ ] 筛选 Java 文件：只审查 .java 文件，其他文件在交付说明中列为未覆盖
+- [ ] 加载规则：读取 references/general.md 与 references/java.md
+- [ ] 按 java.md 清单逐项审查，记录位置、表现、依据、改法与级别
 - [ ] 按级别排序问题清单输出，只报确实存在的问题
 - [ ] 事实或逻辑疑点单列，不计入风格问题
 ```
 
 ## 审查依据
 
-通用规则见 [`references/general.md`](references/general.md)。语言规则：
+- 通用规则见 [`references/general.md`](references/general.md)：风格优先级判定原则
+- Java 规则见 [`references/java.md`](references/java.md)：项目自定义要求审查清单
 
-- [`references/java.md`](references/java.md)
-- [`references/typescript.md`](references/typescript.md)
-- [`references/javascript.md`](references/javascript.md)
-- [`references/python.md`](references/python.md)
-
-语言判定：以文件扩展名为第一依据，逐文件判定并套用对应规则：
-
-| 扩展名 | 语言 |
-|---|---|
-| `.java` | Java |
-| `.ts`、`.tsx` | TypeScript |
-| `.js`、`.jsx` | JavaScript |
-| `.py` | Python |
-
-项目配置（`pom.xml`、`build.gradle*`、`tsconfig.json`、`package.json`、`pyproject.toml`、`setup.py`、`requirements.txt`）只作辅助：文件无扩展名或需盘点项目语言构成时用来推断，不覆盖扩展名的判定结果。
-
-边界处理：
-
-- 审查对象为单文件时，直接按扩展名判定
-- 配置文件本身不套语言规则，只套通用规则
-- 无法识别的文件只套通用规则，并在交付说明中列出未识别文件
+语言判定：只审查 `.java` 文件；其他扩展名的文件不套用本 skill 的规则，在交付说明中列出未覆盖文件及原因。
 
 ## 输出
 
@@ -78,7 +60,7 @@ metadata:
 3. [Nit] <位置>：<问题> → 建议：<改法>
 
 👉 交付说明
-识别到的语言、审查覆盖范围、未识别或未审查的文件及原因、事实或逻辑疑点。
+覆盖范围、未覆盖的非 Java 文件及原因、事实或逻辑疑点。
 ```
 
-级别定义：必须改（违反硬性规范或项目约定）、建议改（影响可读性或一致性但可接受例外）、Nit（偏好性优化，可不改）。无问题且无疑点时写「未发现风格问题」并停止，不追加无关建议。
+级别定义：必须改（违反项目明确要求）、建议改（影响可读性或一致性但可接受例外）、Nit（偏好性优化，可不改）。无问题且无疑点时写「未发现风格问题」并停止，不追加无关建议。
