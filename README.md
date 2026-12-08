@@ -6,6 +6,7 @@
 
 | Skill | 对应场景 |
 |---|---|
+| [`sunp-init-docs`](sunp-init-docs/SKILL.md) | 初始化新项目 docs/ 与 docs/AGENTS.md，写入子目录维护规则 |
 | [`sunp-doc-project`](sunp-doc-project/SKILL.md) | 生成项目现状文档 |
 | [`sunp-doc-feature`](sunp-doc-feature/SKILL.md) | 生成指定功能现状文档 |
 | [`sunp-doc-write`](sunp-doc-write/SKILL.md) | 把当前会话主题整理成文档 |
