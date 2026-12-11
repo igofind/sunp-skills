@@ -11,8 +11,28 @@
 | [`sunp-doc-feature`](sunp-doc-feature/SKILL.md) | 生成指定功能现状文档 |
 | [`sunp-doc-write`](sunp-doc-write/SKILL.md) | 把当前会话主题整理成文档 |
 | [`sunp-doc-check`](sunp-doc-check/SKILL.md) | 文档表达、语法、风格与阅读体验审查 |
-| [`sunp-code-style`](sunp-code-style/SKILL.md) | 代码风格审查：按语言触发规则，输出分级问题清单 |
-| [`sunp-code-write`](sunp-code-write/SKILL.md) | 按明确需求写代码或按问题清单修复，风格引用 `sunp-code-style` |
+| [`sunp-code`](sunp-code/SKILL.md) | 审查 Java 代码风格，或按明确需求编写、修复代码 |
+
+全部 skill 都是用户显式调用型，只能由用户输入 `/skill-name` 触发，不自动执行。
+
+## 日常调用顺序与接力关系
+
+按两条主线顺序调用，前一步的产出是后一步的可选输入：
+
+文档线：`sunp-init-docs` → `sunp-doc-project` → `sunp-doc-feature` → `sunp-doc-write` → `sunp-doc-check`
+
+代码线：`sunp-code`（审查模式产出问题清单 → 编写模式按清单修复 → 审查模式复检，在同一 skill 内闭环）
+
+| Skill | 产出 | 消费方 | 消费什么 |
+|---|---|---|---|
+| `sunp-init-docs` | `docs/AGENTS.md` 的目录结构、命名与通用约束 | `sunp-doc-project`、`sunp-doc-feature`、`sunp-doc-write` | 输出目录约定与命名规则 |
+| `sunp-doc-project` | 项目全景现状文档 | `sunp-doc-feature` | 功能清单、模块与源码位置，作为单功能定位背景 |
+| `sunp-doc-feature` | 单功能画像文档 | `sunp-doc-check` | 画像文档初稿，做表达层审查与润色 |
+| `sunp-doc-write` | 会话主题文档 | `sunp-doc-check` | 文档初稿，做表达层审查与润色 |
+| `sunp-doc-check` | 分级问题清单与按需润色 | 用户 | 按建议改法决定改不改、怎么改 |
+| `sunp-code` | 分级问题清单（审查模式）或代码改动（编写模式） | 用户；本 skill 的编写模式 | 审查清单由编写模式按「建议：〈改法〉」修复，改后由审查模式复检 |
+
+每个 skill 的产出都不强制流入下一环，是否接力由用户决定；skill 之间互不自动调用。
 
 ## 加载
 
