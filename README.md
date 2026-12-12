@@ -1,6 +1,6 @@
 # sunp-skills
 
-个人日常开发的 skill 集合。按 [工作场景](工作场景.md) 组织；编写规范见 [编写规范](编写规范.md)；编写与优化时参考的资料随各 skill 存放在其目录，索引见 [参考资料](参考资料.md)。
+个人日常开发的 skill 集合。按 [工作场景](工作场景.md) 组织；编写规范见 [编写规范](编写规范.md)，通用表达规则见 [表达规范](表达规范.md)；编写与优化时参考的资料随各 skill 存放在其目录，索引见 [参考资料](参考资料.md)。
 
 ## Skills
 
@@ -11,9 +11,9 @@
 | [`sunp-doc-feature`](sunp-doc-feature/SKILL.md) | 生成指定功能现状文档 |
 | [`sunp-doc-write`](sunp-doc-write/SKILL.md) | 把当前会话主题整理成文档 |
 | [`sunp-doc-check`](sunp-doc-check/SKILL.md) | 文档表达、语法、风格与阅读体验审查 |
-| [`sunp-code`](sunp-code/SKILL.md) | 审查 Java 代码风格，或按明确需求编写、修复代码 |
+| [`sunp-code`](sunp-code/SKILL.md) | 编写、修改、审查 Java 代码时自动触发：审查 Java 风格或按需求编写、修复 |
 
-全部 skill 都是用户显式调用型，只能由用户输入 `/skill-name` 触发，不自动执行。
+除 `sunp-code` 为自动触发外，其余 skill 都是用户显式调用型，只能由用户输入 `/skill-name` 触发。`sunp-code` 在编写、修改、审查 Java 代码时自动执行。
 
 ## 日常调用顺序与接力关系
 
@@ -21,7 +21,7 @@
 
 文档线：`sunp-init-docs` → `sunp-doc-project` → `sunp-doc-feature` → `sunp-doc-write` → `sunp-doc-check`
 
-代码线：`sunp-code`（审查模式产出问题清单 → 编写模式按清单修复 → 审查模式复检，在同一 skill 内闭环）
+代码线：`sunp-code`（自动触发；审查模式产出问题清单 → 编写模式按清单修复 → 审查模式复检，在同一 skill 内闭环）
 
 | Skill | 产出 | 消费方 | 消费什么 |
 |---|---|---|---|
@@ -32,7 +32,7 @@
 | `sunp-doc-check` | 分级问题清单与按需润色 | 用户 | 按建议改法决定改不改、怎么改 |
 | `sunp-code` | 分级问题清单（审查模式）或代码改动（编写模式） | 用户；本 skill 的编写模式 | 审查清单由编写模式按「建议：〈改法〉」修复，改后由审查模式复检 |
 
-每个 skill 的产出都不强制流入下一环，是否接力由用户决定；skill 之间互不自动调用。
+每个 skill 的产出都不强制流入下一环，是否接力由用户决定；用户手动触发每一步，下游 skill 自动定位并读取上游产出，但 skill 之间互不自动调用，每步的确认关卡保留。
 
 ## 加载
 
