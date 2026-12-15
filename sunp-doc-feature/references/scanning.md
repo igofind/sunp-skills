@@ -26,7 +26,7 @@
 
 结论要能回到代码或配置，按下列规则写证据。
 
-**路径基准**：相对文档所在仓库根，不带 `../`，不从工作目录或父目录起算。跨仓库引用在路径前加项目目录名，例如 `renzi-data-handler/app-job/src/main/java/.../ApiUcController.java#addBusinessCircleMentorShip`。多个仓库并列在同一个父目录时，父目录不是仓库，不能作为路径基准。
+**路径基准**：相对符号所在仓库根，不带 `../`，不从工作目录或父目录起算。单项目画像时本项目的符号不加前缀；跨项目画像时每个符号都加项目目录名前缀（因为涉及多个仓库根），例如 `renzi-data-handler/app-job/src/main/java/.../ApiUcController.java#addBusinessCircleMentorShip`。多个仓库并列在同一个父目录时，父目录不是仓库，不能作为路径基准。
 
 **符号**：写到能唯一找到，默认写方法名或 XML 语句 id。同名方法按参数类型区分；一个文件含多个类时写成 `类.方法`；XML 语句与 DAO 方法同名时写明是哪一个。
 
